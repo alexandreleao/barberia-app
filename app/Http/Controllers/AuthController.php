@@ -36,6 +36,7 @@ class AuthController extends Controller
                 'name',
                 'email',
                 'role',
+                'platform_role',
             ]),
         ]);
     }

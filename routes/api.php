@@ -24,6 +24,7 @@ Route::middleware('auth:sanctum')->group(function () {
             'name',
             'email',
             'role',
+            'platform_role',
         ])
     );
 });
@@ -102,3 +103,19 @@ Route::middleware('auth:sanctum')->group(function () {
     );
 
 });
+
+// APIs administrativas da plataforma
+Route::middleware(['auth:sanctum', 'super_admin'])
+    ->prefix('admin')
+    ->group(function () {
+        Route::get('/user', function (Request $request) {
+            return response()->json(
+                $request->user()->only([
+                    'id',
+                    'name',
+                    'email',
+                    'platform_role',
+                ])
+            );
+        });
+    });

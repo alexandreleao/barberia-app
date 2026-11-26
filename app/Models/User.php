@@ -6,6 +6,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -27,6 +28,28 @@ class User extends Authenticatable
         ];
     }
 
+    /**
+     * Barbearias às quais o usuário pertence.
+     */
+    public function barbershops(): BelongsToMany
+    {
+        return $this->belongsToMany(
+            Barbershop::class,
+            'barbershop_user',
+            'user_id',
+            'barbershop_id'
+        )
+            ->withPivot([
+                'role',
+                'is_active',
+            ])
+            ->withTimestamps();
+    }
+
+    /**
+     * Relação profissional atual.
+     * Será adaptada em uma etapa posterior do multi-tenant.
+     */
     public function professional(): HasOne
     {
         return $this->hasOne(Professional::class);
