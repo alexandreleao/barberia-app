@@ -2,6 +2,8 @@
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\AppointmentController;
+use App\Http\Controllers\AdminBarbershopController;
+use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\BusinessSettingsController;
 use App\Http\Controllers\CashRegisterController;
 use App\Http\Controllers\CashTransactionController;
@@ -118,4 +120,19 @@ Route::middleware(['auth:sanctum', 'super_admin'])
                 ])
             );
         });
+
+        Route::apiResource(
+            'barbershops',
+            AdminBarbershopController::class
+        );
+
+        Route::apiResource(
+            'users',
+            AdminUserController::class
+        )->only(['index', 'store', 'show', 'update']);
+
+        Route::get(
+            '/dashboard',
+            [\App\Http\Controllers\AdminDashboardController::class, 'index']
+        );
     });
