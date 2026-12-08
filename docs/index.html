@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barberia App | Demonstração</title>
+<style>
+:root{--bg:#111214;--panel:#1b1d20;--panel2:#22252a;--gold:#c49a55;--gold2:#d8b477;--text:#f4f1eb;--muted:#999da5;--line:#303238;--green:#54bd88}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#17181b;border-right:1px solid var(--line);padding:25px 16px;flex-shrink:0}
+.brand{font-size:19px;font-weight:800;letter-spacing:2px;color:var(--gold2);padding:8px 12px 28px}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px;margin-top:7px}
+.section{color:#747983;font-size:10px;font-weight:bold;letter-spacing:1.5px;padding:17px 12px 9px}
+.nav{display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;color:#b9bbc0;margin:3px 0;border:0;background:transparent;width:100%;text-align:left}
+.nav:hover,.nav.active{background:#30291f;color:var(--gold2)}
+.nav .ico{width:20px;text-align:center}
+.main{flex:1;min-width:0}
+.top{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#17181b}
+.top strong{font-size:14px}
+.avatar{background:#423523;color:var(--gold2);border-radius:50%;width:36px;height:36px;display:grid;place-items:center;font-weight:bold}
+.content{padding:30px;max-width:1250px;margin:auto}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:bold}
+h1{font-size:27px;margin:9px 0 7px}
+.sub{color:var(--muted);margin:0 0 25px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:22px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.metric{font-size:27px;font-weight:bold;margin:13px 0 5px}
+.muted{color:var(--muted);font-size:12px}
+.gold{color:var(--gold2)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.panel-title{font-weight:bold;margin:0 0 17px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--muted);font-weight:normal}
+.status{color:var(--green);background:#1d392c;padding:5px 9px;border-radius:20px;font-size:11px}
+.status.gold-status{color:var(--gold2);background:#3b3020}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.bar{height:8px;background:#34363b;border-radius:8px;margin-top:8px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--gold);border-radius:8px}
+.action{background:var(--gold);color:#171717;border:0;padding:11px 16px;border-radius:7px;font-weight:bold}
+.action:hover{background:var(--gold2)}
+.switch{display:flex;gap:8px}
+.switch button{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 13px;border-radius:7px}
+.switch button.active{background:#3b3020;color:var(--gold2);border-color:#725a35}
+.mobile-brand{display:none}
+.notice{border:1px solid #59472c;background:#292319;color:#d9c39e;border-radius:9px;padding:13px 15px;font-size:12px;margin-bottom:20px}
+@media(max-width:850px){.sidebar{width:205px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:22px}.two{grid-template-columns:1fr}}
+@media(max-width:600px){.layout{display:block}.sidebar{width:100%;padding:12px;border:0;border-bottom:1px solid var(--line)}.brand{padding:8px 8px 12px}.section{display:none}.navs{display:flex;overflow-x:auto;gap:5px}.nav{white-space:nowrap;width:auto;padding:10px;font-size:12px}.top{height:58px;padding:0 16px}.content{padding:20px 15px}.grid{gap:9px}.card{padding:14px}.metric{font-size:23px}h1{font-size:23px}.switch{flex-wrap:wrap}.switch button{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand">BARBERIA<small id="brand-sub">GESTÃO INTELIGENTE</small></div>
+  <div class="section">MENU PRINCIPAL</div>
+  <div class="navs" id="navs">
+    <button class="nav active" data-page="overview"><span class="ico">▦</span>Visão geral</button>
+    <button class="nav" data-page="appointments"><span class="ico">▣</span>Agendamentos</button>
+    <button class="nav" data-page="customers"><span class="ico">♙</span>Clientes</button>
+    <button class="nav" data-page="services"><span class="ico">✂</span>Serviços</button>
+    <button class="nav" data-page="professionals"><span class="ico">♧</span>Profissionais</button>
+  </div>
+</aside>
+<main class="main">
+<header class="top"><strong id="top-title">Painel da barbearia</strong><div class="avatar">B</div></header>
+<div class="content">
+  <div class="row" style="flex-wrap:wrap;margin-bottom:20px">
+    <div><div class="eyebrow">DEMONSTRAÇÃO INTERATIVA</div><h1 id="heading">Visão geral</h1><p class="sub" id="subtitle">Acompanhe os principais indicadores da sua barbearia.</p></div>
+    <div class="switch">
+      <button class="active" id="user-mode">Área da barbearia</button>
+      <button id="admin-mode">Administração</button>
+    </div>
+  </div>
+  <div class="notice">Ambiente demonstrativo com informações fictícias. Nenhuma operação é gravada.</div>
+  <section id="view"></section>
+</div>
+</main>
+</div>
+<script>
+const view=document.getElementById('view');
+const heading=document.getElementById('heading');
+const subtitle=document.getElementById('subtitle');
+const topTitle=document.getElementById('top-title');
+let mode='user',page='overview';
+const userPages={
+overview:['Visão geral','Acompanhe os principais indicadores da sua barbearia.'],
+appointments:['Agendamentos','Consulte a agenda e acompanhe os atendimentos.'],
+customers:['Clientes','Relacionamento e histórico dos clientes.'],
+services:['Serviços','Gerencie os serviços oferecidos.'],
+professionals:['Profissionais','Conheça a equipe da barbearia.']
+};
+function metrics(items){return `<div class="grid">${items.map(x=>`<div class="card"><div class="muted">${x[0]}</div><div class="metric">${x[1]}</div><div class="muted">${x[2]}</div></div>`).join('')}</div>`}
+function table(title,heads,rows){return `<div class="card"><div class="panel-title">${title}</div><div class="table-wrap"><table><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`}
+function render(){
+document.getElementById('user-mode').classList.toggle('active',mode==='user');
+document.getElementById('admin-mode').classList.toggle('active',mode==='admin');
+document.getElementById('brand-sub').textContent=mode==='admin'?'ADMINISTRAÇÃO DA PLATAFORMA':'GESTÃO INTELIGENTE';
+topTitle.textContent=mode==='admin'?'Painel administrativo':'Painel da barbearia';
+document.querySelector('.sidebar .section').textContent=mode==='admin'?'PLATAFORMA':'MENU PRINCIPAL';
+const navs=mode==='admin'?[['overview','▦','Visão geral'],['shops','⌂','Barbearias'],['users','♙','Usuários'],['plans','▤','Planos'],['finance','＄','Financeiro'],['support','?','Suporte'],['settings','⚙','Configurações']]:[['overview','▦','Visão geral'],['appointments','▣','Agendamentos'],['customers','♙','Clientes'],['services','✂','Serviços'],['professionals','♧','Profissionais']];
+document.getElementById('navs').innerHTML=navs.map(n=>`<button class="nav ${page===n[0]?'active':''}" data-page="${n[0]}"><span class="ico">${n[1]}</span>${n[2]}</button>`).join('');
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{page=b.dataset.page;render()});
+if(mode==='user'){
+const p=userPages[page]||userPages.overview;heading.textContent=p[0];subtitle.textContent=p[1];
+if(page==='overview')view.innerHTML=metrics([['Agendamentos hoje','18','4 aguardando atendimento'],['Clientes cadastrados','248','Base demonstrativa'],['Faturamento do mês','R$ 8.450','Dados fictícios'],['Profissionais ativos','4','Equipe demonstrativa']])+`<div class="two">${table('Próximos agendamentos',['CLIENTE','HORÁRIO','SERVIÇO','STATUS'],[['Carlos Souza','09:00','Corte masculino','<span class="status">Confirmado</span>'],['Marcos Lima','09:30','Barba','<span class="status gold-status">Aguardando</span>'],['João Santos','10:00','Corte + barba','<span class="status">Confirmado</span>']])}<div class="card"><div class="panel-title">Resumo da semana</div><div class="muted">Atendimentos realizados</div><div class="metric">86</div><div class="bar"><span style="width:78%"></span></div><p class="muted">Meta semanal: 110 atendimentos</p><div class="muted" style="margin-top:20px">Avaliação média</div><div class="metric gold">4,9 ★</div></div></div>`;
+if(page==='appointments')view.innerHTML=table('Agenda demonstrativa',['CLIENTE','DATA','HORÁRIO','PROFISSIONAL','STATUS'],[['Carlos Souza','08/12/2026','09:00','Roberto','<span class="status">Confirmado</span>'],['Marcos Lima','08/12/2026','09:30','André','<span class="status gold-status">Pendente</span>'],['João Santos','08/12/2026','10:00','Roberto','<span class="status">Confirmado</span>']]);
+if(page==='customers')view.innerHTML=metrics([['Clientes ativos','248','Cadastro demonstrativo'],['Novos este mês','18','Dados fictícios']])+table('Clientes recentes',['NOME','TELEFONE','ÚLTIMA VISITA'],[['Carlos Souza','(71) 99999-0001','Hoje'],['Marcos Lima','(71) 99999-0002','Ontem'],['João Santos','(71) 99999-0003','05/12/2026']]);
+if(page==='services')view.innerHTML=table('Catálogo de serviços',['SERVIÇO','DURAÇÃO','PREÇO'],[['Corte masculino','30 min','R$ 35,00'],['Barba','20 min','R$ 25,00'],['Corte + barba','50 min','R$ 55,00']]);
+if(page==='professionals')view.innerHTML=table('Equipe demonstrativa',['PROFISSIONAL','ESPECIALIDADE','STATUS'],[['Roberto Almeida','Corte e barba','<span class="status">Ativo</span>'],['André Santos','Corte masculino','<span class="status">Ativo</span>'],['Lucas Oliveira','Barba','<span class="status">Ativo</span>']]);
+}else{
+const titles={overview:['Visão geral','Acompanhe os indicadores da plataforma Barberia.'],shops:['Barbearias','Gestão das barbearias cadastradas na plataforma.'],users:['Usuários','Visão geral dos usuários da plataforma.'],plans:['Planos','Planos comerciais demonstrativos.'],finance:['Financeiro','Resumo financeiro ilustrativo.'],support:['Suporte','Central de atendimento demonstrativa.'],settings:['Configurações','Preferências gerais da plataforma.']};
+const p=titles[page]||titles.overview;heading.textContent=p[0];subtitle.textContent=p[1];
+if(page==='overview')view.innerHTML=metrics([['Barbearias','32','Demonstração'],['Usuários','486','Contas ilustrativas'],['Assinaturas ativas','27','Exemplo de indicadores'],['Receita mensal','R$ 2.430','Valor fictício']])+`<div class="two">${table('Barbearias recentes',['BARBEARIA','PLANO','STATUS'],[['Barbearia Central','Profissional','<span class="status">Ativa</span>'],['Corte & Estilo','Básico','<span class="status">Ativa</span>'],['Barber Shop','Premium','<span class="status gold-status">Pendente</span>']])}<div class="card"><div class="panel-title">Visão da plataforma</div><div class="muted">Crescimento de cadastros</div><div class="metric">+18%</div><div class="bar"><span style="width:68%"></span></div><p class="muted">Indicador ilustrativo</p></div></div>`;
+if(page==='shops')view.innerHTML=metrics([['Total','32','Barbearias'],['Ativas','29','Operação normal'],['Suspensas','3','Exemplo']])+table('Barbearias cadastradas',['NOME','PLANO','STATUS'],[['Barbearia Central','Profissional','<span class="status">Ativa</span>'],['Corte & Estilo','Básico','<span class="status">Ativa</span>'],['Barber Shop','Premium','<span class="status gold-status">Pendente</span>']]);
+if(page==='users')view.innerHTML=metrics([['Usuários','486','Total demonstrativo'],['Administradores','3','Plataforma'],['Usuários comuns','483','Contas fictícias']])+table('Usuários recentes',['NOME','E-MAIL','PERFIL'],[['Ana Costa','ana@exemplo.com','Usuária'],['Bruno Lima','bruno@exemplo.com','Administrador']]);
+if(page==='plans')view.innerHTML=table('Planos disponíveis',['PLANO','PREÇO MENSAL','BARBEARIAS'],[['Básico','R$ 49,90','Ilimitadas'],['Profissional','R$ 79,90','Ilimitadas'],['Premium','R$ 119,90','Ilimitadas']]);
+if(page==='finance')view.innerHTML=metrics([['Receita mensal','R$ 2.430','Valor fictício'],['Assinaturas','27','Demonstrativo'],['Inadimplência','R$ 180','Valor ilustrativo']]);
+if(page==='support')view.innerHTML=table('Solicitações de suporte',['PROTOCOLO','ASSUNTO','STATUS'],[['#1001','Acesso à conta','<span class="status">Resolvido</span>'],['#1002','Dúvida sobre agenda','<span class="status gold-status">Em análise</span>']]);
+if(page==='settings')view.innerHTML='<div class="card"><div class="panel-title">Configurações da plataforma</div><p class="muted">Esta é uma tela ilustrativa de configurações administrativas.</p></div>';
+}
+}
+document.getElementById('user-mode').onclick=()=>{mode='user';page='overview';render()};
+document.getElementById('admin-mode').onclick=()=>{mode='admin';page='overview';render()};
+render();
+</script>
+</body>
+</html>
