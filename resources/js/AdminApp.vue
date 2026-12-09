@@ -3,6 +3,8 @@ import { ref, onMounted } from 'vue';
 import api from './services/api';
 import AdminBarbershops from './AdminBarbershops.vue';
 import AdminUsers from './AdminUsers.vue';
+import AdminAdministrators from './AdminAdministrators.vue';
+import AdminPlans from './AdminPlans.vue';
 
 const user = ref(null);
 const dashboard = ref(null);
@@ -464,6 +466,14 @@ onMounted(() => {
                     <AdminUsers
                         v-else-if="activeModule === 'Usuários'"
                     />
+
+                    <AdminAdministrators
+                        v-else-if="activeModule === 'Administradores'"
+                    />
+                    <AdminPlans
+                        v-else-if="activeModule === 'Planos'"
+                    />
+
 
                     <div v-else class="module-placeholder">
                         <span class="material-icons">construction</span>

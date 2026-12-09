@@ -4,6 +4,8 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\AdminBarbershopController;
 use App\Http\Controllers\AdminUserController;
+use App\Http\Controllers\AdminAdministratorController;
+use App\Http\Controllers\AdminPlanController;
 use App\Http\Controllers\BusinessSettingsController;
 use App\Http\Controllers\CashRegisterController;
 use App\Http\Controllers\CashTransactionController;
@@ -130,6 +132,23 @@ Route::middleware(['auth:sanctum', 'super_admin'])
             'users',
             AdminUserController::class
         )->only(['index', 'store', 'show', 'update']);
+
+        Route::get(
+            '/administrators',
+            [AdminAdministratorController::class, 'index']
+        );
+
+        Route::post(
+            '/administrators',
+            [AdminAdministratorController::class, 'store']
+        );
+
+        Route::patch(
+            '/administrators/{membership}',
+            [AdminAdministratorController::class, 'update']
+        );
+
+        Route::apiResource('plans', AdminPlanController::class);
 
         Route::get(
             '/dashboard',
