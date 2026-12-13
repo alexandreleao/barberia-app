@@ -14,6 +14,8 @@ import Services from './components/Services.vue';
 import Professionals from './components/Professionals.vue';
 import Agenda from './components/Agenda.vue';
 import Appointments from './components/Appointments.vue';
+import Configuracoes from './components/Configuracoes.vue';
+import Financeiro from './components/Financeiro.vue';
 
 const drawer = ref(true);
 const activeMenu = ref('Dashboard');
@@ -610,6 +612,14 @@ onMounted(checkAuthentication);
                 <Appointments
                     v-else-if="activeMenu === 'Agendamentos'"
                     ref="appointmentsComponent"
+                />
+
+                <Financeiro
+                    v-else-if="activeMenu === 'Financeiro'"
+                />
+
+                <Configuracoes
+                    v-else-if="activeMenu === 'Configurações'"
                 />
 
                 <div

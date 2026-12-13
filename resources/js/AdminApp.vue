@@ -5,6 +5,11 @@ import AdminBarbershops from './AdminBarbershops.vue';
 import AdminUsers from './AdminUsers.vue';
 import AdminAdministrators from './AdminAdministrators.vue';
 import AdminPlans from './AdminPlans.vue';
+import AdminSubscriptions from './AdminSubscriptions.vue';
+import AdminPlatformFinance from './AdminPlatformFinance.vue';
+import AdminSupport from './AdminSupport.vue';
+import AdminPlatformSettings from './AdminPlatformSettings.vue';
+import AdminAuditLogs from './AdminAuditLogs.vue';
 
 const user = ref(null);
 const dashboard = ref(null);
@@ -433,7 +438,7 @@ onMounted(() => {
                     <div class="section-heading modules-heading">
                         <div>
                             <h2>Módulos da plataforma</h2>
-                            <p>Áreas que serão implementadas nas próximas etapas.</p>
+                            <p>Módulos disponíveis e integrados à plataforma.</p>
                         </div>
                     </div>
 
@@ -442,6 +447,11 @@ onMounted(() => {
                             v-for="item in menuItems.slice(1)"
                             :key="item.label"
                             class="module-card"
+                            role="button"
+                            tabindex="0"
+                            @click="activeModule = item.label"
+                            @keydown.enter="activeModule = item.label"
+                            @keydown.space.prevent="activeModule = item.label"
                         >
                             <div class="module-icon">
                                 <span class="material-icons">{{ item.icon }}</span>
@@ -449,7 +459,7 @@ onMounted(() => {
 
                             <div>
                                 <strong>{{ item.label }}</strong>
-                                <span>Em desenvolvimento</span>
+                                <span class="module-status-complete">Módulo concluído</span>
                             </div>
 
                             <span class="material-icons module-arrow">
@@ -473,6 +483,27 @@ onMounted(() => {
                     <AdminPlans
                         v-else-if="activeModule === 'Planos'"
                     />
+                    <AdminSubscriptions
+                        v-else-if="activeModule === 'Assinaturas'"
+                    />
+
+                    <AdminPlatformFinance
+                        v-else-if="activeModule === 'Financeiro'"
+                    />
+
+                    <AdminSupport
+                        v-else-if="activeModule === 'Suporte'"
+                    />
+
+                    <AdminPlatformSettings
+                        v-else-if="activeModule === 'Configurações'"
+                    />
+
+                    <AdminAuditLogs
+                        v-else-if="activeModule === 'Logs e auditoria'"
+                    />
+
+
 
 
                     <div v-else class="module-placeholder">

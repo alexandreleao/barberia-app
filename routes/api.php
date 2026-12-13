@@ -6,6 +6,11 @@ use App\Http\Controllers\AdminBarbershopController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AdminAdministratorController;
 use App\Http\Controllers\AdminPlanController;
+use App\Http\Controllers\AdminSubscriptionController;
+use App\Http\Controllers\AdminPlatformFinanceController;
+use App\Http\Controllers\AdminSupportController;
+use App\Http\Controllers\AdminPlatformSettingsController;
+use App\Http\Controllers\AdminAuditLogController;
 use App\Http\Controllers\BusinessSettingsController;
 use App\Http\Controllers\CashRegisterController;
 use App\Http\Controllers\CashTransactionController;
@@ -33,7 +38,11 @@ Route::middleware('auth:sanctum')->group(function () {
     );
 });
 
-   Route::get('/dashboard', [DashboardController::class, 'index']);
+   
+    Route::get('/audit-logs', [AdminAuditLogController::class, 'index']);
+    Route::get('/audit-logs/summary', [AdminAuditLogController::class, 'summary']);
+
+Route::get('/dashboard', [DashboardController::class, 'index']);
 
     Route::apiResource('customers', CustomerController::class);
 
@@ -109,7 +118,7 @@ Route::middleware('auth:sanctum')->group(function () {
 });
 
 // APIs administrativas da plataforma
-Route::middleware(['auth:sanctum', 'super_admin'])
+Route::middleware(['auth:sanctum', 'super_admin', \App\Http\Middleware\AdminAuditMiddleware::class])
     ->prefix('admin')
     ->group(function () {
         Route::get('/user', function (Request $request) {
@@ -149,6 +158,49 @@ Route::middleware(['auth:sanctum', 'super_admin'])
         );
 
         Route::apiResource('plans', AdminPlanController::class);
+
+        Route::apiResource('subscriptions', AdminSubscriptionController::class);
+
+        Route::get(
+            '/finance/summary',
+            [AdminPlatformFinanceController::class, 'summary']
+        );
+
+        Route::apiResource(
+            'finance/transactions',
+            AdminPlatformFinanceController::class
+        );
+
+
+
+        // Atendimento e suporte da plataforma
+        Route::get('support/summary', [AdminSupportController::class, 'summary']);
+        Route::get('support/tickets', [AdminSupportController::class, 'index']);
+        Route::post('support/tickets', [AdminSupportController::class, 'store']);
+        Route::get('support/tickets/{ticket}', [AdminSupportController::class, 'show']);
+        Route::patch('support/tickets/{ticket}', [AdminSupportController::class, 'update']);
+        Route::delete('support/tickets/{ticket}', [AdminSupportController::class, 'destroy']);
+        Route::post('support/tickets/{ticket}/messages', [AdminSupportController::class, 'reply']);
+
+        // Base de conhecimento para futura integração com IA
+        Route::get('support/knowledge', [AdminSupportController::class, 'knowledgeIndex']);
+        Route::post('support/knowledge', [AdminSupportController::class, 'knowledgeStore']);
+        Route::patch('support/knowledge/{article}', [AdminSupportController::class, 'knowledgeUpdate']);
+        Route::delete('support/knowledge/{article}', [AdminSupportController::class, 'knowledgeDestroy']);
+
+        // Configurações reservadas para integrações futuras
+        Route::get('support/settings', [AdminSupportController::class, 'settings']);
+        Route::patch('support/settings', [AdminSupportController::class, 'updateSettings']);
+
+        Route::get(
+            'settings',
+            [AdminPlatformSettingsController::class, 'show']
+        );
+
+        Route::put(
+            'settings',
+            [AdminPlatformSettingsController::class, 'update']
+        );
 
         Route::get(
             '/dashboard',
